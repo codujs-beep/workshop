@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김치찌개</title>
+  <style>
+    :root { --text: #1d1d1f; --muted: #6e6e73; --bg: #fff; --card: #f5f5f7; --blue: #0071e3; }
+    @media (prefers-color-scheme: dark) {
+      :root { --text: #f5f5f7; --muted: #a1a1a6; --bg: #000; --card: #1d1d1f; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Helvetica Neue", sans-serif;
+      line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    .hero { text-align: center; padding: 5rem 1.5rem 2rem; }
+    .eyebrow { color: var(--muted); font-size: 1.1rem; font-weight: 600; margin: 0 0 .5rem; }
+    h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; margin: 0; }
+    .lead { max-width: 36rem; margin: 1.25rem auto 0; font-size: clamp(1.15rem, 2.5vw, 1.6rem); color: var(--muted); letter-spacing: -.01em; }
+    .cta { display: inline-block; margin-top: 1.75rem; padding: .7rem 1.4rem; border-radius: 980px;
+      background: var(--blue); color: #fff; text-decoration: none; font-size: 1.05rem; }
+    .cta:hover { filter: brightness(1.1); }
+    .photo { display: block; width: min(1100px, 100% - 3rem); margin: 3rem auto; border-radius: 28px; }
+    .grid { display: grid; gap: 1.25rem; width: min(1100px, 100% - 3rem); margin: 0 auto 6rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card { background: var(--card); border-radius: 28px; padding: 2.5rem; }
+    h2 { font-size: 2rem; letter-spacing: -.02em; margin: 0 0 1rem; }
+    ul, ol { margin: 0; padding-left: 1.3rem; font-size: 1.1rem; }
+    li { margin: .5rem 0; }
+
+    /* Instagram story viewer */
+    .cta.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--muted); margin-left: .5rem; cursor: pointer; font: inherit; border: 0; }
+    #story { position: fixed; inset: 0; z-index: 10; background: #000; display: none; align-items: center; justify-content: center; }
+    #story.open { display: flex; }
+    .frame { position: relative; height: min(100vh, 100vw * 16 / 9); aspect-ratio: 9 / 16; overflow: hidden; color: #fff;
+      background: linear-gradient(#0009, #0003 30%, #0003 60%, #000b), url(kimchi-seedream45.jpg) center / cover; border-radius: 12px; user-select: none; }
+    .bars { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
+    .bars i { flex: 1; height: 3px; border-radius: 2px; background: #fff5; overflow: hidden; }
+    .bars b { display: block; height: 100%; width: 0; background: #fff; }
+    .bars i.done b { width: 100%; }
+    .bars i.now b { animation: fill 6s linear forwards; }
+    .paused .bars i.now b { animation-play-state: paused; }
+    @keyframes fill { to { width: 100%; } }
+    .who { position: absolute; top: 24px; left: 12px; right: 12px; display: flex; align-items: center; gap: .6rem; font-size: .9rem; font-weight: 600; }
+    .who span:first-child { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem;
+      background: #fff; box-shadow: 0 0 0 2px #000, 0 0 0 4px #f09433; }
+    .who small { opacity: .7; font-weight: 400; }
+    .who button { margin-left: auto; background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; line-height: 1; }
+    .slide { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 4rem; text-align: center; }
+    .slide .e { font-size: 4.5rem; }
+    .slide .n { font-size: .9rem; letter-spacing: .1em; opacity: .8; margin: .5rem 0; }
+    .slide p { font-size: 1.6rem; font-weight: 700; line-height: 1.35; margin: 0; text-shadow: 0 2px 12px #000a; }
+    .tap { position: absolute; top: 70px; bottom: 0; width: 35%; }
+    .tap.l { left: 0; } .tap.r { right: 0; width: 65%; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">한국의 맛</p>
+    <h1>김치찌개</h1>
+    <p class="lead">잘 익은 김치와 돼지고기를 넣고 푹 끓였습니다. 얼큰하고 구수해서 밥과 함께 먹기 좋습니다.</p>
+    <a class="cta" href="https://ko.wikipedia.org/wiki/김치찌개">더 알아보기 &rsaquo;</a>
+    <button class="cta ghost" id="open">▶ 조리 스토리로 보기</button>
+  </header>
+
+  <img class="photo" src="kimchi-seedream45.jpg" alt="김치찌개">
+
+  <main class="grid">
+    <section class="card">
+      <h2>재료</h2>
+      <ul>
+        <li>잘 익은 김치 2컵</li>
+        <li>돼지고기(앞다리살) 200g</li>
+        <li>두부 1/2모</li>
+        <li>대파, 양파, 고춧가루, 다진 마늘</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>만드는 법</h2>
+      <ol>
+        <li data-e="🥩">냄비에 돼지고기와 김치를 넣고 달달 볶습니다.</li>
+        <li data-e="🌶️">물을 붓고 고춧가루, 다진 마늘을 넣어 끓입니다.</li>
+        <li data-e="🧅">양파와 두부를 넣고 15분쯤 더 끓입니다.</li>
+        <li data-e="🍲">대파를 올리면 완성입니다.</li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="story" role="dialog" aria-label="조리 스토리">
+    <div class="frame">
+      <div class="bars"></div>
+      <div class="who"><span>🍲</span>김치찌개 <small>조리 순서</small><button id="close" aria-label="닫기">×</button></div>
+      <div class="slide"><div class="e"></div><div class="n"></div><p></p></div>
+      <div class="tap l"></div><div class="tap r"></div>
+    </div>
+  </div>
+
+  <script>
+    const steps = [...document.querySelectorAll('ol li')].map(li => [li.dataset.e, li.textContent]);
+    const $ = s => document.querySelector(s), story = $('#story'), frame = $('.frame'), bars = $('.bars');
+    bars.innerHTML = steps.map(() => '<i><b></b></i>').join('');
+    let i = 0;
+
+    function show(n) {
+      if (n < 0) n = 0;
+      if (n >= steps.length) return close();
+      i = n;
+      [...bars.children].forEach((b, k) => { b.className = k < i ? 'done' : k === i ? 'now' : ''; });
+      $('.slide .e').textContent = steps[i][0];
+      $('.slide .n').textContent = `STEP ${i + 1} / ${steps.length}`;
+      $('.slide p').textContent = steps[i][1];
+    }
+    function close() { story.classList.remove('open'); }
+
+    $('#open').onclick = () => { story.classList.add('open'); show(0); };
+    $('#close').onclick = close;
+    $('.tap.l').onclick = () => show(i - 1);
+    $('.tap.r').onclick = () => show(i + 1);
+    bars.addEventListener('animationend', () => show(i + 1));
+    // 꾹 누르면 일시정지 (인스타그램처럼)
+    frame.onpointerdown = () => frame.classList.add('paused');
+    addEventListener('pointerup', () => frame.classList.remove('paused'));
+    addEventListener('keydown', e => {
+      if (!story.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    });
+  </script>
+</body>
+</html>
