@@ -30,7 +30,7 @@ fal에서 가성비 좋은 이미지 모델 3개로 김치찌개 썸네일(16:9)
 | `kimchi-seedream45-original.jpg` | 편집 전 원본 |
 | `kimchi-flux2turbo.jpg` | FLUX.2 Turbo 결과 |
 | `kimchi-flux1dev.jpg` | FLUX.1 dev 결과 |
-| `recipe-pork-kimchi-jjigae.docx` / `.pdf` | week-1 김치찌개 레시피 변환본 |
+| `recipe-pork-kimchi-jjigae.docx` / `.pdf` | week1 김치찌개 레시피 변환본 |
 | `gen.py` | 3개 모델 생성 스크립트 |
 | `edit.py` | 편집 스크립트 |
 
